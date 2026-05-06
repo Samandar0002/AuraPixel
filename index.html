@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraPixel — Digital Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #050a18;
+    --navy-2: #0b1428;
+    --navy-3: #101e38;
+    --navy-4: #162848;
+    --accent: #4f8ef7;
+    --accent-dim: #2a5fc4;
+    --accent-glow: rgba(79,142,247,0.12);
+    --gold: #c9a84c;
+    --text: #e8edf8;
+    --text-muted: #7a8aaa;
+    --text-dim: #3d4f6e;
+    --border: rgba(79,142,247,0.15);
+    --border-subtle: rgba(255,255,255,0.05);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(79,142,247,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
+  }
+  .cursor-ring.hovering {
+    width: 56px; height: 56px;
+    border-color: var(--accent);
+    background: rgba(79,142,247,0.06);
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(20px);
+    background: rgba(5,10,24,0.7);
+    transition: background 0.3s;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  nav ul {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  nav ul a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+  nav ul a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--accent) !important;
+    font-weight: 500 !important;
+    transition: background 0.2s, border-color 0.2s !important;
+  }
+  .nav-cta:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent) !important;
+    color: var(--text) !important;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 0 4rem;
+    padding-top: 6rem;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  h1 em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(79,142,247,0.6);
+  }
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 480px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #050a18;
+    font-weight: 600; font-size: 0.9rem;
+    border: none; border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(79,142,247,0.3);
+  }
+  .btn-ghost {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--border); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 4rem;
+    display: flex; align-items: center; gap: 1rem;
+    color: var(--text-dim); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-scroll-line {
+    width: 40px; height: 1px; background: var(--text-dim);
+  }
+
+  .hero-stats {
+    position: absolute; right: 4rem; bottom: 4rem;
+    display: flex; gap: 3rem;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--text);
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1.1rem 0;
+    background: var(--navy-2);
+  }
+  .marquee-track {
+    display: flex; gap: 4rem;
+    animation: marquee 22s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 8rem 4rem;
+  }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500;
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    max-width: 500px;
+    color: var(--text-muted); font-weight: 300;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--navy-2);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent-glow), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { background: var(--navy-3); }
+  .service-card:hover::after { opacity: 1; }
+  .service-icon {
+    width: 44px; height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    position: relative; z-index: 1;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    margin-bottom: 0.75rem;
+    position: relative; z-index: 1;
+  }
+  .service-card p {
+    color: var(--text-muted); font-size: 0.9rem;
+    font-weight: 300; line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .service-card .service-num {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem; color: var(--text-dim);
+    letter-spacing: 0.1em; z-index: 1;
+  }
+
+  /* PORTFOLIO */
+  .portfolio {
+    padding: 8rem 4rem;
+    background: var(--navy-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .portfolio-item {
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--navy-3);
+    cursor: none;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .portfolio-item:hover { border-color: var(--border); transform: translateY(-4px); }
+  .portfolio-item.large { grid-column: span 2; }
+  .portfolio-visual {
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .portfolio-item.large .portfolio-visual { height: 360px; }
+  .pv-1 { background: linear-gradient(135deg, #0a1628 0%, #0d2a4a 50%, #102240 100%); }
+  .pv-2 { background: linear-gradient(135deg, #0f0a1e 0%, #1a0e35 50%, #120e28 100%); }
+  .pv-3 { background: linear-gradient(135deg, #041018 0%, #071e2e 50%, #050f1a 100%); }
+
+  .pv-mockup {
+    width: 85%; max-width: 600px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1.2rem;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+  }
+  .pv-bar {
+    display: flex; gap: 5px; margin-bottom: 0.8rem;
+  }
+  .pv-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .pv-line { height: 6px; background: rgba(255,255,255,0.06); border-radius: 2px; margin: 4px 0; }
+  .pv-line.accent { background: rgba(79,142,247,0.25); width: 60%; }
+  .pv-line.short { width: 40%; }
+  .pv-line.med { width: 70%; }
+  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .pv-card { background: rgba(255,255,255,0.04); border-radius: 4px; padding: 8px; }
+  .pv-card .pv-line { width: 80%; }
+
+  .portfolio-info {
+    padding: 1.5rem 1.75rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .portfolio-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .portfolio-info p { color: var(--text-muted); font-size: 0.8rem; }
+  .portfolio-tag {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid var(--border);
+    padding: 0.25rem 0.65rem; border-radius: 2px;
+  }
+
+  /* BOT SECTION */
+  .bot-section {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .bot-visual {
+    background: var(--navy-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .bot-visual::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .chat-header {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.5rem;
+  }
+  .bot-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent-dim), var(--accent));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .bot-name { font-weight: 500; font-size: 0.9rem; }
+  .bot-status {
+    font-size: 0.72rem; color: #4ade80;
+    display: flex; align-items: center; gap: 0.35rem;
+  }
+  .bot-status::before {
+    content: ''; width: 5px; height: 5px;
+    background: #4ade80; border-radius: 50%;
+  }
+  .chat-msg {
+    margin-bottom: 0.85rem;
+    display: flex; gap: 0.75rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .chat-msg.user { flex-direction: row-reverse; }
+  .msg-bubble {
+    background: var(--navy-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.65rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    max-width: 75%;
+    line-height: 1.5;
+  }
+  .chat-msg.user .msg-bubble {
+    background: var(--accent-dim);
+    border-color: transparent;
+    color: #fff;
+  }
+  .chat-msg.user .msg-bubble { border-radius: 8px 2px 8px 8px; }
+  .typing {
+    display: flex; gap: 4px; align-items: center;
+    padding: 0.65rem 1rem;
+    background: var(--navy-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .typing span {
+    width: 5px; height: 5px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%,60%,100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 8rem 4rem;
+    background: var(--navy-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 12.5%;
+    width: 75%; height: 1px;
+    background: var(--border-subtle);
+    z-index: 0;
+  }
+  .process-step { position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--accent);
+    background: var(--navy-2);
+    margin-bottom: 1.5rem;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .step-desc {
+    color: var(--text-muted); font-size: 0.83rem;
+    font-weight: 300; line-height: 1.6;
+    padding-right: 2rem;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 8rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse at center, rgba(79,142,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 { max-width: 600px; margin: 0 auto 1.5rem; }
+  .cta-section p { color: var(--text-muted); margin-bottom: 2.5rem; }
+  .cta-contact {
+    font-size: 0.9rem; color: var(--text-muted); margin-top: 1.5rem;
+  }
+  .cta-contact a {
+    color: var(--accent); text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+  .cta-contact a:hover { border-color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--navy-2);
+  }
+  footer p { font-size: 0.8rem; color: var(--text-muted); }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    color: var(--text-muted);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.8rem; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 0 1.5rem; padding-top: 6rem; }
+    .hero-stats { right: 1.5rem; gap: 1.5rem; }
+    .services, .portfolio, .bot-section, .process, .cta-section { padding: 5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item.large { grid-column: span 1; }
+    .bot-section { grid-template-columns: 1fr; gap: 3rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="logo">Aura<span>Pixel</span></div>
+  <ul>
+    <li><a href="#services">Xizmatlar</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#bot">Web Bot</a></li>
+    <li><a href="#process">Jarayon</a></li>
+    <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">Samarqand · O'zbekiston · Digital Agency</div>
+  <h1>Raqamli<br>tajribalar<br><em>yaratamiz</em></h1>
+  <p class="hero-sub">Korporativ websitelar, web taklifnomalar, landing pagelar va aqlli web botlar — biznes uchun zamonaviy raqamli yechimlar.</p>
+  <div class="hero-actions">
+    <a href="#portfolio" class="btn-primary">Ishlarimizni ko'ring →</a>
+    <a href="#contact" class="btn-ghost">Loyiha muhokamasi</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Pastga aylantiring
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Loyiha</div>
+    </div>
+    <div>
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Yil tajriba</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Sifat kafolat</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><div class="marquee-dot"></div>Korporativ Website</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Web Taklifnoma</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Landing Page</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Web Bot</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>UI/UX Dizayn</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Responsive Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>SEO Optimizatsiya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Korporativ Website</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Web Taklifnoma</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Landing Page</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Web Bot</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>UI/UX Dizayn</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Responsive Design</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>SEO Optimizatsiya</div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="section-label">Xizmatlar</div>
+  <h2>Nima qilamiz</h2>
+  <p class="section-desc">Har bir loyiha uchun individual yondashuv — dizayndan tortib dasturlashgacha to'liq sikl.</p>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">🏢</div>
+      <h3>Korporativ Website</h3>
+      <p>Kompaniyangizning raqamli yuzini yaratamiz. Professional dizayn, tez ishlash va qulay boshqaruv tizimi.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">💌</div>
+      <h3>Web Taklifnomalar</h3>
+      <p>To'y, tug'ilgan kun, korporativ tadbirlar uchun interaktiv va esda qoladigan onlayn taklifnomalar.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">🚀</div>
+      <h3>Landing Page</h3>
+      <p>Konversiyani oshiruvchi bir sahifalik saytlar. Mahsulot, xizmat yoki kampaniya uchun maqsadli sahifalar.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-icon">🤖</div>
+      <h3>Web Bot</h3>
+      <p>Saytingizga AI-powered chatbot integratsiyasi. 24/7 mijozlarga xizmat ko'rsatish va avtomatik javoblar.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-icon">🎨</div>
+      <h3>UI/UX Dizayn</h3>
+      <p>Foydalanuvchi tajribasiga asoslangan interfeys dizayni. Figma prototip, branding va vizual identifikatsiya.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-icon">⚡</div>
+      <h3>Texnik Qo'llab-quvvatlash</h3>
+      <p>Mavjud saytlaringizni optimizatsiya qilish, tezlashtirishva xavfsizligini ta'minlash.</p>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="section-label">Portfolio</div>
+  <h2>So'nggi ishlarimiz</h2>
+  <p class="section-desc">Har xil sohalar uchun yaratilgan loyihalarimiz.</p>
+
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-item large">
+      <div class="portfolio-visual pv-1">
+        <div class="pv-mockup" style="transform: perspective(800px) rotateX(4deg);">
+          <div class="pv-bar">
+            <div class="pv-dot" style="background:#ff5f57"></div>
+            <div class="pv-dot" style="background:#febc2e"></div>
+            <div class="pv-dot" style="background:#28c840"></div>
+          </div>
+          <div class="pv-line accent"></div>
+          <div class="pv-line med"></div>
+          <div class="pv-grid2">
+            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
+            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
+            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
+            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
+          </div>
+          <div class="pv-line" style="margin-top:10px"></div>
+          <div class="pv-line short"></div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div>
+          <h3>Nexus Finance — Korporativ Platform</h3>
+          <p>Moliyaviy kompaniya uchun to'liq qayta dizayn</p>
+        </div>
+        <div class="portfolio-tag">Korporativ</div>
+      </div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-visual pv-2" style="height:240px">
+        <div class="pv-mockup" style="width:90%; background: rgba(120,80,255,0.08); border-color: rgba(120,80,255,0.2);">
+          <div style="text-align:center; padding: 1rem 0;">
+            <div style="width:50px;height:50px;background:rgba(120,80,255,0.2);border-radius:50%;margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">💍</div>
+            <div class="pv-line" style="width:50%;margin:0 auto 4px;background:rgba(255,255,255,0.12)"></div>
+            <div class="pv-line short" style="width:30%;margin:0 auto;background:rgba(255,255,255,0.07)"></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <div style="flex:1;height:28px;background:rgba(120,80,255,0.25);border-radius:4px"></div>
+            <div style="flex:1;height:28px;background:rgba(255,255,255,0.05);border-radius:4px;border:1px solid rgba(255,255,255,0.08)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div>
+          <h3>Dilnoza & Jasur — To'y taklifnoma</h3>
+          <p>Interaktiv web taklifnoma</p>
+        </div>
+        <div class="portfolio-tag">Taklifnoma</div>
+      </div>
+    </div>
+
+    <div class="portfolio-item">
+      <div class="portfolio-visual pv-3" style="height:240px">
+        <div class="pv-mockup" style="width:90%">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <div style="width:28px;height:28px;background:rgba(79,142,247,0.2);border-radius:4px"></div>
+            <div>
+              <div class="pv-line" style="width:80px;margin-bottom:2px"></div>
+              <div class="pv-line short" style="width:50px"></div>
+            </div>
+          </div>
+          <div class="pv-line accent" style="width:100%"></div>
+          <div class="pv-line med"></div>
+          <div class="pv-line short"></div>
+          <div style="margin-top:10px;padding:8px;background:rgba(79,142,247,0.1);border-radius:4px;border-left:2px solid rgba(79,142,247,0.4)">
+            <div class="pv-line" style="width:70%;background:rgba(79,142,247,0.2)"></div>
+            <div class="pv-line short" style="background:rgba(79,142,247,0.15)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div>
+          <h3>TechStart — SaaS Landing Page</h3>
+          <p>Yuqori konversiyali marketing sahifasi</p>
+        </div>
+        <div class="portfolio-tag">Landing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bot-section" id="bot">
+  <div>
+    <div class="section-label">Web Bot</div>
+    <h2>AI chatbot — saytingizda</h2>
+    <p style="color:var(--text-muted);font-weight:300;margin-bottom:2rem;line-height:1.7">
+      Mijozlar savoliga 24/7 javob beruvchi aqlli bot. Telegram, WhatsApp yoki to'g'ridan-to'g'ri saytingizga integratsiya qilamiz.
+    </p>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem">
+      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
+        <span style="color:var(--accent);font-size:1rem">✓</span> ChatGPT / Claude AI integratsiyasi
+      </li>
+      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
+        <span style="color:var(--accent);font-size:1rem">✓</span> O'zbek, Rus, Ingliz tillari
+      </li>
+      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
+        <span style="color:var(--accent);font-size:1rem">✓</span> CRM va baza bilan integratsiya
+      </li>
+      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
+        <span style="color:var(--accent);font-size:1rem">✓</span> Mavjud saytga oson qo'shish
+      </li>
+    </ul>
+    <a href="#contact" class="btn-primary" style="margin-top:2rem;display:inline-flex">Bot buyurtma qilish →</a>
+  </div>
+  <div class="bot-visual reveal">
+    <div class="chat-header">
+      <div class="bot-avatar">🤖</div>
+      <div>
+        <div class="bot-name">AuraBot</div>
+        <div class="bot-status">Faol</div>
+      </div>
+    </div>
+    <div class="chat-msg" style="animation-delay:0.1s">
+      <div class="msg-bubble">Assalomu alaykum! Qanday yordam bera olaman? 👋</div>
+    </div>
+    <div class="chat-msg user" style="animation-delay:0.3s">
+      <div class="msg-bubble">Narxlaringiz qancha?</div>
+    </div>
+    <div class="chat-msg" style="animation-delay:0.5s">
+      <div class="msg-bubble">Bizning xizmatlarimiz narxi loyiha hajmiga qarab belgilanadi. Landing page $200 dan, korporativ sayt $500 dan boshlanadi. Batafsil hisob-kitob uchun bog'lanaylik! 📋</div>
+    </div>
+    <div class="chat-msg user" style="animation-delay:0.7s">
+      <div class="msg-bubble">Qancha vaqtda tayyorlaysizlar?</div>
+    </div>
+    <div class="chat-msg" style="margin-top:0.5rem">
+      <div class="typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-label">Jarayon</div>
+  <h2>Qanday ishlaymiz</h2>
+  <p class="section-desc">Shaffof va samarali ish jarayoni — siz doim nima bo'layotganini bilasiz.</p>
+
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Muhokama</div>
+      <p class="step-desc">Loyiha maqsadlari, auditoriya va texnik talablarni aniqlaymiz.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Dizayn</div>
+      <p class="step-desc">Figma'da prototip yaratamiz, tasdiqlashingizni kutamiz.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Dasturlash</div>
+      <p class="step-desc">Tez va responsiv kod yozamiz, har bosqichda yangilik berib boramiz.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Topshirish</div>
+      <p class="step-desc">Sinovdan o'tkazib, serverga joylashtirib, domenga ulaymiz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="section-label" style="justify-content:center">Bog'lanish</div>
+  <h2>Loyihangizni boshlaylik</h2>
+  <p>Fikringizni baham ko'ring — biz uni reallikka aylantiramiz.</p>
+  
+  <div style="margin-bottom: 20px;">
+    <a href="https://t.me/Oky_qwerty" class="btn-primary" style="display:inline-flex; margin-bottom: 10px;">
+      Telegram orqali yozing →
+    </a>
+  </div>
+
+  <p class="cta-contact">
+    Telefon: <a href="tel:+998902837042">+998 90 283 70 42</a><br>
+    Email: <a href="mailto:samandarhamzayev8@gmail.com">samandarhamzayev8@gmail.com</a>
+  </p>
+</section>
+
+<footer>
+  <div class="footer-logo">Aura<span>Pixel</span></div>
+  <p>© 2025 AuraPixel. Barcha huquqlar himoyalangan.</p>
+  <ul class="footer-links">
+    <li><a href="#services">Xizmatlar</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Aloqa</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-card, .portfolio-item').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(5,10,24,0.95)'
+      : 'rgba(5,10,24,0.7)';
+  });
+
+  // Typing animation loop
+  let msgs = [
+    "3-7 ish kuni ichida tayyorlaymiz.",
+    "Katta loyihalar uchun 2-4 hafta.",
+    "Aniqroq muddatni muhokamada aytamiz!"
+  ];
+  let mi = 0;
+  setInterval(() => {
+    const typing = document.querySelector('.typing');
+    if (!typing) return;
+    setTimeout(() => {
+      const chat = typing.parentElement;
+      const newMsg = document.createElement('div');
+      newMsg.className = 'chat-msg';
+      newMsg.style.animationDelay = '0s';
+      newMsg.innerHTML = `<div class="msg-bubble">${msgs[mi % msgs.length]}</div>`;
+      chat.insertBefore(newMsg, typing);
+      mi++;
+      if (chat.children.length > 8) chat.children[0].remove();
+    }, 1200);
+  }, 5000);
+</script>
+</body>
+</html>
