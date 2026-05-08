@@ -3,615 +3,289 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AuraPixel — Digital Experiences</title>
+<title>AuraPixel — Digital Agency · Samarqand</title>
+<meta name="description" content="AuraPixel — Samarqand shahridan professional web dizayn agentligi. Korporativ saytlar, landing page, web taklifnomalar va AI chatbotlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#050a18;--navy-2:#0b1428;--navy-3:#101e38;--navy-4:#162848;
+  --accent:#4f8ef7;--accent-dim:#2a5fc4;--accent-glow:rgba(79,142,247,0.12);
+  --text:#e8edf8;--text-muted:#7a8aaa;--text-dim:#3d4f6e;
+  --border:rgba(79,142,247,0.18);--border-subtle:rgba(255,255,255,0.06);
+  --green:#22c55e;--tg:#2AABEE;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+@media(pointer:fine){body{cursor:none}}
+.cursor,.cursor-ring{display:none}
+@media(pointer:fine){
+  .cursor{display:block;width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+  .cursor-ring{display:block;width:36px;height:36px;border:1px solid rgba(79,142,247,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width .2s,height .2s,border-color .2s,background .2s}
+  .cursor-ring.h{width:56px;height:56px;border-color:var(--accent);background:rgba(79,142,247,0.06)}
+}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,142,247,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
 
-  :root {
-    --navy: #050a18;
-    --navy-2: #0b1428;
-    --navy-3: #101e38;
-    --navy-4: #162848;
-    --accent: #4f8ef7;
-    --accent-dim: #2a5fc4;
-    --accent-glow: rgba(79,142,247,0.12);
-    --gold: #c9a84c;
-    --text: #e8edf8;
-    --text-muted: #7a8aaa;
-    --text-dim: #3d4f6e;
-    --border: rgba(79,142,247,0.15);
-    --border-subtle: rgba(255,255,255,0.05);
-  }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4rem;border-bottom:1px solid var(--border-subtle);backdrop-filter:blur(24px);background:rgba(5,10,24,0.75);transition:background .3s}
+.logo{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.4rem}
+.logo-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav ul a{color:var(--text-muted);text-decoration:none;font-size:.85rem;letter-spacing:.02em;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+.nav-cta{padding:.45rem 1.1rem;border:1px solid var(--border);border-radius:4px;color:var(--accent)!important;font-weight:500!important;transition:background .2s!important}
+.nav-cta:hover{background:var(--accent-glow)!important;color:var(--text)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;top:62px;background:rgba(5,10,24,0.98);backdrop-filter:blur(20px);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text);text-decoration:none;font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;transition:color .2s}
+.mobile-menu a:hover{color:var(--accent)}
+.mobile-menu .m-cta{color:var(--accent)!important;border:1px solid var(--border);padding:.6rem 2rem;border-radius:6px}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+section{position:relative;z-index:1}
 
-  html { scroll-behavior: smooth; }
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 4rem;padding-top:5rem;position:relative;overflow:hidden}
+.hero-orb{position:absolute;top:8%;right:-8%;width:500px;height:500px;background:radial-gradient(circle,rgba(79,142,247,0.07) 0%,transparent 70%);pointer-events:none;border-radius:50%}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;border:1px solid var(--border);padding:.3rem .9rem;border-radius:2px;margin-bottom:2rem;animation:fadeUp .8s ease both}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6.5vw,6rem);font-weight:800;line-height:1.0;letter-spacing:-.03em;max-width:13ch;animation:fadeUp .9s .1s ease both}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(79,142,247,0.55)}
+.hero-sub{margin-top:1.75rem;max-width:460px;color:var(--text-muted);font-size:1rem;font-weight:300;line-height:1.75;animation:fadeUp 1s .2s ease both}
+.hero-actions{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;animation:fadeUp 1s .3s ease both}
+.btn-primary{padding:.8rem 1.8rem;background:var(--accent);color:#050a18;font-weight:600;font-size:.88rem;border:none;border-radius:4px;text-decoration:none;letter-spacing:.02em;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,142,247,0.3)}
+.btn-ghost{padding:.8rem 1.8rem;background:transparent;color:var(--text-muted);font-size:.88rem;border:1px solid var(--border-subtle);border-radius:4px;text-decoration:none;transition:color .2s,border-color .2s;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer}
+.btn-ghost:hover{color:var(--text);border-color:var(--border)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:4rem;display:flex;align-items:center;gap:1rem;color:var(--text-dim);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;animation:fadeUp 1s .5s ease both}
+.hero-scroll-line{width:36px;height:1px;background:var(--text-dim)}
+.hero-stats{position:absolute;right:4rem;bottom:4rem;display:flex;gap:2.5rem;animation:fadeUp 1s .4s ease both}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:700}
+.stat-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.15rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 
-  body {
-    background: var(--navy);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: hidden;
-    cursor: none;
-  }
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);padding:1rem 0;background:var(--navy-2)}
+.marquee-track{display:flex;gap:4rem;animation:marquee 28s linear infinite;width:max-content}
+.marquee-item{display:flex;align-items:center;gap:.8rem;font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+.marquee-dot{width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  /* Custom cursor */
-  .cursor {
-    width: 8px; height: 8px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: fixed; top: 0; left: 0;
-    pointer-events: none; z-index: 9999;
-    transition: transform 0.1s;
-  }
-  .cursor-ring {
-    width: 36px; height: 36px;
-    border: 1px solid rgba(79,142,247,0.5);
-    border-radius: 50%;
-    position: fixed; top: 0; left: 0;
-    pointer-events: none; z-index: 9998;
-    transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
-  }
-  .cursor-ring.hovering {
-    width: 56px; height: 56px;
-    border-color: var(--accent);
-    background: rgba(79,142,247,0.06);
-  }
+/* SECTION COMMON */
+.section-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;display:flex;align-items:center;gap:.75rem;margin-bottom:.85rem}
+.section-label::before{content:'';width:20px;height:1px;background:var(--accent)}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:.9rem}
+.section-desc{max-width:480px;color:var(--text-muted);font-weight:300;margin-bottom:3.5rem;line-height:1.7}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-  /* Grid bg */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image:
-      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none; z-index: 0;
-  }
+/* SERVICES */
+.services{padding:7rem 4rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-subtle);border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden}
+.service-card{background:var(--navy-2);padding:2.2rem;position:relative;transition:background .3s;overflow:hidden}
+.service-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--accent-glow),transparent);opacity:0;transition:opacity .3s}
+.service-card:hover{background:var(--navy-3)}
+.service-card:hover::after{opacity:1}
+.svc-icon{width:46px;height:46px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;position:relative;z-index:1}
+.svc-icon svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.service-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;margin-bottom:.6rem;position:relative;z-index:1}
+.service-card p{color:var(--text-muted);font-size:.87rem;font-weight:300;line-height:1.65;position:relative;z-index:1}
+.service-num{position:absolute;top:1.4rem;right:1.4rem;font-family:'Syne',sans-serif;font-size:.68rem;color:var(--text-dim);letter-spacing:.1em;z-index:1}
+.svc-price{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-size:.78rem;color:var(--accent);font-weight:500;position:relative;z-index:1}
+.svc-price svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.25rem 4rem;
-    border-bottom: 1px solid var(--border-subtle);
-    backdrop-filter: blur(20px);
-    background: rgba(5,10,24,0.7);
-    transition: background 0.3s;
-  }
-  .logo {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.3rem; font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-  .logo span { color: var(--accent); }
-  nav ul {
-    display: flex; gap: 2.5rem; list-style: none;
-  }
-  nav ul a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.875rem;
-    letter-spacing: 0.02em;
-    transition: color 0.2s;
-    font-weight: 400;
-  }
-  nav ul a:hover { color: var(--text); }
-  .nav-cta {
-    padding: 0.5rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--accent) !important;
-    font-weight: 500 !important;
-    transition: background 0.2s, border-color 0.2s !important;
-  }
-  .nav-cta:hover {
-    background: var(--accent-glow);
-    border-color: var(--accent) !important;
-    color: var(--text) !important;
-  }
+/* PORTFOLIO */
+.portfolio{padding:7rem 4rem;background:var(--navy-2);border-top:1px solid var(--border-subtle)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3rem}
+.portfolio-item{border:1px solid var(--border-subtle);border-radius:10px;overflow:hidden;background:var(--navy-3);transition:border-color .3s,transform .3s}
+.portfolio-item:hover{border-color:var(--border);transform:translateY(-4px)}
+.portfolio-item.large{grid-column:span 2}
+.p-visual{height:270px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.portfolio-item.large .p-visual{height:340px}
+.pv1{background:linear-gradient(135deg,#0a1628,#0d2a4a 50%,#102240)}
+.pv2{background:linear-gradient(135deg,#0f0a1e,#1a0e35 50%,#120e28)}
+.pv3{background:linear-gradient(135deg,#041018,#071e2e 50%,#050f1a)}
+.mock{width:85%;max-width:560px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:1.2rem}
+.mbar{display:flex;gap:5px;margin-bottom:.8rem}
+.mdot{width:8px;height:8px;border-radius:50%}
+.mline{height:6px;background:rgba(255,255,255,0.06);border-radius:2px;margin:4px 0}
+.mline.a{background:rgba(79,142,247,0.25);width:60%}
+.mline.s{width:40%}
+.mline.m{width:72%}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.mcard{background:rgba(255,255,255,0.04);border-radius:4px;padding:8px}
+.p-info{padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:.75rem}
+.p-info h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:600;margin-bottom:.25rem}
+.p-info p{color:var(--text-muted);font-size:.77rem}
+.p-tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:.2rem .6rem;border-radius:2px;white-space:nowrap;flex-shrink:0}
 
-  /* SECTIONS */
-  section { position: relative; z-index: 1; }
+/* PRICING */
+.pricing{padding:7rem 4rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
+.price-card{background:var(--navy-2);border:1px solid var(--border-subtle);border-radius:12px;padding:2rem;position:relative;transition:border-color .3s,transform .3s}
+.price-card:hover{border-color:var(--border);transform:translateY(-3px)}
+.price-card.featured{border-color:rgba(79,142,247,0.5);background:var(--navy-3)}
+.feat-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#050a18;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .9rem;border-radius:20px;white-space:nowrap}
+.price-icon{width:42px;height:42px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.price-icon svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pname{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:.5rem}
+.pamount{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;line-height:1;margin-bottom:.3rem}
+.pamount span{font-size:.95rem;font-weight:400;color:var(--text-muted)}
+.pdesc{font-size:.83rem;color:var(--text-muted);margin-bottom:1.5rem;font-weight:300}
+.pfeat{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.75rem}
+.pfeat li{display:flex;align-items:flex-start;gap:.55rem;font-size:.84rem;color:var(--text-muted)}
+.pfeat li svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:3px}
+.btn-outline{padding:.75rem 1.5rem;background:transparent;color:var(--accent);font-size:.87rem;font-weight:500;border:1px solid var(--border);border-radius:4px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;transition:background .2s,border-color .2s}
+.btn-outline:hover{background:var(--accent-glow);border-color:var(--accent)}
+.price-card.featured .btn-outline{background:var(--accent);color:#050a18;border-color:var(--accent);font-weight:700}
+.price-card.featured .btn-outline:hover{background:var(--accent-dim)}
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    justify-content: center; align-items: flex-start;
-    padding: 0 4rem;
-    padding-top: 6rem;
-  }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent); font-weight: 500;
-    border: 1px solid var(--border);
-    padding: 0.35rem 0.9rem;
-    border-radius: 2px;
-    margin-bottom: 2rem;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-  h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    font-weight: 800;
-    line-height: 1.0;
-    letter-spacing: -0.03em;
-    max-width: 14ch;
-    animation: fadeUp 0.9s 0.1s ease both;
-  }
-  h1 em {
-    font-style: normal;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(79,142,247,0.6);
-  }
-  .hero-sub {
-    margin-top: 2rem;
-    max-width: 480px;
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    font-weight: 300;
-    line-height: 1.7;
-    animation: fadeUp 1s 0.2s ease both;
-  }
-  .hero-actions {
-    display: flex; gap: 1rem; margin-top: 2.5rem;
-    animation: fadeUp 1s 0.3s ease both;
-  }
-  .btn-primary {
-    padding: 0.85rem 2rem;
-    background: var(--accent);
-    color: #050a18;
-    font-weight: 600; font-size: 0.9rem;
-    border: none; border-radius: 4px;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: transform 0.2s, box-shadow 0.2s;
-    display: inline-flex; align-items: center; gap: 0.5rem;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(79,142,247,0.3);
-  }
-  .btn-ghost {
-    padding: 0.85rem 2rem;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: color 0.2s, border-color 0.2s;
-    display: inline-flex; align-items: center; gap: 0.5rem;
-  }
-  .btn-ghost:hover { color: var(--text); border-color: var(--border); }
+/* BOT */
+.bot-section{padding:7rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.bot-feats{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin:1.75rem 0 2rem}
+.bot-feats li{display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--text-muted)}
+.bot-feats li svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.bot-visual{background:var(--navy-3);border:1px solid var(--border-subtle);border-radius:14px;padding:1.5rem;position:relative;overflow:hidden}
+.bot-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(79,142,247,0.09) 0%,transparent 70%);pointer-events:none}
+.chat-head{display:flex;align-items:center;gap:.75rem;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);margin-bottom:1.25rem}
+.bavatar{width:38px;height:38px;background:var(--accent-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bavatar svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bname{font-weight:500;font-size:.88rem}
+.bstatus{font-size:.7rem;color:var(--green);display:flex;align-items:center;gap:.3rem}
+.bstatus::before{content:'';width:5px;height:5px;background:var(--green);border-radius:50%}
+.cmsg{margin-bottom:.75rem;display:flex;gap:.6rem}
+.cmsg.u{flex-direction:row-reverse}
+.mbubble{background:var(--navy-4);border:1px solid var(--border-subtle);border-radius:10px;padding:.6rem .9rem;font-size:.8rem;color:var(--text);max-width:80%;line-height:1.5}
+.cmsg.u .mbubble{background:var(--accent-dim);border-color:transparent;color:#fff;border-radius:10px 2px 10px 10px}
+.typing{display:flex;gap:4px;align-items:center;padding:.6rem .9rem;background:var(--navy-4);border:1px solid var(--border-subtle);border-radius:10px;width:fit-content}
+.typing span{width:5px;height:5px;background:var(--text-muted);border-radius:50%;animation:bounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
 
-  .hero-scroll {
-    position: absolute; bottom: 2.5rem; left: 4rem;
-    display: flex; align-items: center; gap: 1rem;
-    color: var(--text-dim); font-size: 0.75rem; letter-spacing: 0.1em;
-    text-transform: uppercase;
-    animation: fadeUp 1s 0.5s ease both;
-  }
-  .hero-scroll-line {
-    width: 40px; height: 1px; background: var(--text-dim);
-  }
+/* PROCESS */
+.process{padding:7rem 4rem;background:var(--navy-2);border-top:1px solid var(--border-subtle)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:28px;left:12.5%;width:75%;height:1px;background:var(--border-subtle);z-index:0}
+.pstep{position:relative;z-index:1;padding-right:1.5rem}
+.stepnum{width:56px;height:56px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--navy-2);margin-bottom:1.4rem}
+.steptitle{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:600;margin-bottom:.55rem}
+.stepdesc{color:var(--text-muted);font-size:.82rem;font-weight:300;line-height:1.65}
 
-  .hero-stats {
-    position: absolute; right: 4rem; bottom: 4rem;
-    display: flex; gap: 3rem;
-    animation: fadeUp 1s 0.4s ease both;
-  }
-  .stat-num {
-    font-family: 'Syne', sans-serif;
-    font-size: 2rem; font-weight: 700;
-    color: var(--text);
-  }
-  .stat-label {
-    font-size: 0.75rem; color: var(--text-muted);
-    text-transform: uppercase; letter-spacing: 0.1em;
-    margin-top: 0.2rem;
-  }
+/* CONTACT */
+.contact-section{padding:7rem 4rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;margin-top:3.5rem}
+.contact-cards{display:flex;flex-direction:column;gap:1rem}
+.cc{display:flex;align-items:center;gap:1rem;background:var(--navy-2);border:1px solid var(--border-subtle);border-radius:10px;padding:1.1rem 1.4rem;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+.cc:hover{border-color:var(--border);transform:translateX(4px)}
+.cc-ico{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-ico svg{width:20px;height:20px;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cci-tg{background:rgba(42,171,238,0.12);border:1px solid rgba(42,171,238,0.2)}
+.cci-tg svg{stroke:var(--tg)}
+.cci-ph{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2)}
+.cci-ph svg{stroke:var(--green)}
+.cci-loc{background:rgba(79,142,247,0.1);border:1px solid var(--border)}
+.cci-loc svg{stroke:var(--accent)}
+.cc-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:.2rem}
+.cc-val{font-weight:500;font-size:.92rem}
+.hours-card{background:var(--navy-2);border:1px solid var(--border-subtle);border-radius:10px;padding:1.2rem 1.4rem}
+.hours-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:.75rem;font-weight:500}
+.hours-row{display:flex;justify-content:space-between;margin-bottom:.4rem;font-size:.85rem}
+.hours-row span:first-child{color:var(--text-muted)}
+.hours-row.off span:last-child{color:var(--accent)}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* ORDER FORM */
+.order-form{background:var(--navy-2);border:1px solid var(--border-subtle);border-radius:14px;padding:2rem}
+.form-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.4rem}
+.form-sub{font-size:.83rem;color:var(--text-muted);margin-bottom:1.75rem;font-weight:300}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+.fg label{font-size:.75rem;font-weight:500;color:var(--text-muted);letter-spacing:.02em;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{background:var(--navy-3);border:1px solid var(--border-subtle);border-radius:6px;padding:.7rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(79,142,247,0.5)}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a8aaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.2rem;cursor:pointer}
+.fg textarea{resize:vertical;min-height:90px;line-height:1.5}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text-dim)}
+.form-submit{width:100%;padding:.9rem;background:var(--accent);color:#050a18;font-weight:700;font-size:.92rem;border:none;border-radius:6px;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:.6rem;font-family:'DM Sans',sans-serif;letter-spacing:.02em;margin-top:.5rem}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,142,247,0.35)}
+.form-submit svg{width:16px;height:16px;fill:none;stroke:#050a18;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.form-note{font-size:.75rem;color:var(--text-dim);text-align:center;margin-top:.9rem}
+.form-success{display:none;text-align:center;padding:2.5rem 1rem}
+.form-success .scheck{width:52px;height:52px;margin:0 auto 1.2rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--green);border-radius:50%}
+.form-success .scheck svg{width:26px;height:26px;stroke:var(--green);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.form-success h3{font-family:'Syne',sans-serif;font-size:1.2rem;margin-bottom:.6rem}
+.form-success p{color:var(--text-muted);font-size:.87rem;font-weight:300;line-height:1.65}
 
-  /* MARQUEE */
-  .marquee-wrap {
-    overflow: hidden;
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 1.1rem 0;
-    background: var(--navy-2);
-  }
-  .marquee-track {
-    display: flex; gap: 4rem;
-    animation: marquee 22s linear infinite;
-    width: max-content;
-  }
-  .marquee-item {
-    display: flex; align-items: center; gap: 1rem;
-    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--text-muted);
-    white-space: nowrap;
-  }
-  .marquee-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+/* FLOAT CTA */
+.float-cta{display:none;position:fixed;bottom:1.25rem;right:1.25rem;z-index:150;background:var(--tg);color:#fff;font-weight:600;font-size:.85rem;padding:.7rem 1.25rem;border-radius:50px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.3);align-items:center;gap:.5rem}
+.float-cta svg{width:18px;height:18px;fill:#fff}
 
-  /* SERVICES */
-  .services {
-    padding: 8rem 4rem;
-  }
-  .section-label {
-    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--accent); font-weight: 500;
-    display: flex; align-items: center; gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-  .section-label::before {
-    content: ''; width: 24px; height: 1px; background: var(--accent);
-  }
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 700; letter-spacing: -0.025em;
-    line-height: 1.1;
-    margin-bottom: 1rem;
-  }
-  .section-desc {
-    max-width: 500px;
-    color: var(--text-muted); font-weight: 300;
-    margin-bottom: 4rem;
-  }
+/* FOOTER */
+footer{border-top:1px solid var(--border-subtle);padding:2.5rem 4rem;background:var(--navy-2)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text-muted);display:flex;align-items:center;gap:.4rem}
+.footer-logo span{color:var(--accent)}
+.footer-copy{font-size:.78rem;color:var(--text-dim)}
+.footer-links{display:flex;gap:1.75rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:.78rem;color:var(--text-muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+.fsocials{display:flex;gap:.75rem}
+.fsocials a{width:34px;height:34px;border:1px solid var(--border-subtle);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:border-color .2s;text-decoration:none}
+.fsocials a:hover{border-color:var(--border)}
+.fsocials svg{width:16px;height:16px;fill:none;stroke:var(--text-muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .service-card {
-    background: var(--navy-2);
-    padding: 2.5rem;
-    position: relative;
-    transition: background 0.3s;
-    overflow: hidden;
-  }
-  .service-card::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, var(--accent-glow), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .service-card:hover { background: var(--navy-3); }
-  .service-card:hover::after { opacity: 1; }
-  .service-icon {
-    width: 44px; height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 1.5rem;
-    font-size: 1.2rem;
-    position: relative; z-index: 1;
-  }
-  .service-card h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.1rem; font-weight: 600;
-    margin-bottom: 0.75rem;
-    position: relative; z-index: 1;
-  }
-  .service-card p {
-    color: var(--text-muted); font-size: 0.9rem;
-    font-weight: 300; line-height: 1.6;
-    position: relative; z-index: 1;
-  }
-  .service-card .service-num {
-    position: absolute; top: 1.5rem; right: 1.5rem;
-    font-family: 'Syne', sans-serif;
-    font-size: 0.7rem; color: var(--text-dim);
-    letter-spacing: 0.1em; z-index: 1;
-  }
-
-  /* PORTFOLIO */
-  .portfolio {
-    padding: 8rem 4rem;
-    background: var(--navy-2);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-  .portfolio-item {
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--navy-3);
-    cursor: none;
-    position: relative;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .portfolio-item:hover { border-color: var(--border); transform: translateY(-4px); }
-  .portfolio-item.large { grid-column: span 2; }
-  .portfolio-visual {
-    height: 280px;
-    display: flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-  }
-  .portfolio-item.large .portfolio-visual { height: 360px; }
-  .pv-1 { background: linear-gradient(135deg, #0a1628 0%, #0d2a4a 50%, #102240 100%); }
-  .pv-2 { background: linear-gradient(135deg, #0f0a1e 0%, #1a0e35 50%, #120e28 100%); }
-  .pv-3 { background: linear-gradient(135deg, #041018 0%, #071e2e 50%, #050f1a 100%); }
-
-  .pv-mockup {
-    width: 85%; max-width: 600px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 8px;
-    padding: 1.2rem;
-    font-size: 0.7rem;
-    color: rgba(255,255,255,0.4);
-  }
-  .pv-bar {
-    display: flex; gap: 5px; margin-bottom: 0.8rem;
-  }
-  .pv-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-  }
-  .pv-line { height: 6px; background: rgba(255,255,255,0.06); border-radius: 2px; margin: 4px 0; }
-  .pv-line.accent { background: rgba(79,142,247,0.25); width: 60%; }
-  .pv-line.short { width: 40%; }
-  .pv-line.med { width: 70%; }
-  .pv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-  .pv-card { background: rgba(255,255,255,0.04); border-radius: 4px; padding: 8px; }
-  .pv-card .pv-line { width: 80%; }
-
-  .portfolio-info {
-    padding: 1.5rem 1.75rem;
-    display: flex; justify-content: space-between; align-items: flex-end;
-  }
-  .portfolio-info h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 1rem; font-weight: 600;
-    margin-bottom: 0.3rem;
-  }
-  .portfolio-info p { color: var(--text-muted); font-size: 0.8rem; }
-  .portfolio-tag {
-    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--accent); border: 1px solid var(--border);
-    padding: 0.25rem 0.65rem; border-radius: 2px;
-  }
-
-  /* BOT SECTION */
-  .bot-section {
-    padding: 8rem 4rem;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 5rem; align-items: center;
-  }
-  .bot-visual {
-    background: var(--navy-3);
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .bot-visual::before {
-    content: '';
-    position: absolute; top: -40px; right: -40px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .chat-header {
-    display: flex; align-items: center; gap: 0.75rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 1.5rem;
-  }
-  .bot-avatar {
-    width: 36px; height: 36px;
-    background: linear-gradient(135deg, var(--accent-dim), var(--accent));
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
-  }
-  .bot-name { font-weight: 500; font-size: 0.9rem; }
-  .bot-status {
-    font-size: 0.72rem; color: #4ade80;
-    display: flex; align-items: center; gap: 0.35rem;
-  }
-  .bot-status::before {
-    content: ''; width: 5px; height: 5px;
-    background: #4ade80; border-radius: 50%;
-  }
-  .chat-msg {
-    margin-bottom: 0.85rem;
-    display: flex; gap: 0.75rem;
-    animation: fadeUp 0.5s ease both;
-  }
-  .chat-msg.user { flex-direction: row-reverse; }
-  .msg-bubble {
-    background: var(--navy-4);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    padding: 0.65rem 1rem;
-    font-size: 0.82rem;
-    color: var(--text);
-    max-width: 75%;
-    line-height: 1.5;
-  }
-  .chat-msg.user .msg-bubble {
-    background: var(--accent-dim);
-    border-color: transparent;
-    color: #fff;
-  }
-  .chat-msg.user .msg-bubble { border-radius: 8px 2px 8px 8px; }
-  .typing {
-    display: flex; gap: 4px; align-items: center;
-    padding: 0.65rem 1rem;
-    background: var(--navy-4);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    width: fit-content;
-  }
-  .typing span {
-    width: 5px; height: 5px;
-    background: var(--text-muted);
-    border-radius: 50%;
-    animation: bounce 1.2s infinite;
-  }
-  .typing span:nth-child(2) { animation-delay: 0.2s; }
-  .typing span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes bounce {
-    0%,60%,100% { transform: translateY(0); }
-    30% { transform: translateY(-5px); }
-  }
-
-  /* PROCESS */
-  .process {
-    padding: 8rem 4rem;
-    background: var(--navy-2);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .process-steps {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 0; margin-top: 4rem;
-    position: relative;
-  }
-  .process-steps::before {
-    content: '';
-    position: absolute; top: 28px; left: 12.5%;
-    width: 75%; height: 1px;
-    background: var(--border-subtle);
-    z-index: 0;
-  }
-  .process-step { position: relative; z-index: 1; }
-  .step-num {
-    width: 56px; height: 56px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif;
-    font-size: 0.8rem; font-weight: 700;
-    color: var(--accent);
-    background: var(--navy-2);
-    margin-bottom: 1.5rem;
-  }
-  .step-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 0.95rem; font-weight: 600;
-    margin-bottom: 0.6rem;
-  }
-  .step-desc {
-    color: var(--text-muted); font-size: 0.83rem;
-    font-weight: 300; line-height: 1.6;
-    padding-right: 2rem;
-  }
-
-  /* CTA */
-  .cta-section {
-    padding: 8rem 4rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-section::before {
-    content: '';
-    position: absolute; top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px; height: 400px;
-    background: radial-gradient(ellipse at center, rgba(79,142,247,0.08) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .cta-section h2 { max-width: 600px; margin: 0 auto 1.5rem; }
-  .cta-section p { color: var(--text-muted); margin-bottom: 2.5rem; }
-  .cta-contact {
-    font-size: 0.9rem; color: var(--text-muted); margin-top: 1.5rem;
-  }
-  .cta-contact a {
-    color: var(--accent); text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1px;
-    transition: border-color 0.2s;
-  }
-  .cta-contact a:hover { border-color: var(--accent); }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border-subtle);
-    padding: 2.5rem 4rem;
-    display: flex; justify-content: space-between; align-items: center;
-    background: var(--navy-2);
-  }
-  footer p { font-size: 0.8rem; color: var(--text-muted); }
-  .footer-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 1rem;
-    color: var(--text-muted);
-  }
-  .footer-logo span { color: var(--accent); }
-  .footer-links {
-    display: flex; gap: 2rem; list-style: none;
-  }
-  .footer-links a {
-    font-size: 0.8rem; color: var(--text-muted);
-    text-decoration: none; transition: color 0.2s;
-  }
-  .footer-links a:hover { color: var(--text); }
-
-  /* SCROLL REVEAL */
-  .reveal {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1; transform: translateY(0);
-  }
-
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    nav ul { display: none; }
-    .hero { padding: 0 1.5rem; padding-top: 6rem; }
-    .hero-stats { right: 1.5rem; gap: 1.5rem; }
-    .services, .portfolio, .bot-section, .process, .cta-section { padding: 5rem 1.5rem; }
-    .services-grid { grid-template-columns: 1fr; }
-    .portfolio-grid { grid-template-columns: 1fr; }
-    .portfolio-item.large { grid-column: span 1; }
-    .bot-section { grid-template-columns: 1fr; gap: 3rem; }
-    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .process-steps::before { display: none; }
-    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-    .footer-links { justify-content: center; }
-  }
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav{padding:1rem 2rem}
+  .hero{padding:0 2rem;padding-top:5rem}
+  .hero-stats{right:2rem}
+  .hero-scroll{left:2rem}
+  .services,.portfolio,.pricing,.contact-section,.bot-section,.process{padding:5rem 2rem}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  footer{padding:2rem}
+}
+@media(max-width:768px){
+  nav ul{display:none}
+  .hamburger{display:flex}
+  nav{padding:.9rem 1.25rem}
+  .hero{padding:1.5rem 1.25rem;padding-top:5.5rem;min-height:100svh}
+  h1{font-size:clamp(2.4rem,10vw,3.5rem)}
+  .hero-stats{position:static;flex-direction:row;flex-wrap:wrap;gap:1.5rem;margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border-subtle);width:100%}
+  .stat-num{font-size:1.5rem}
+  .hero-scroll{display:none}
+  .hero-orb{width:260px;height:260px}
+  .services,.portfolio,.pricing,.contact-section,.process,.bot-section{padding:4rem 1.25rem}
+  .services-grid{grid-template-columns:1fr;border-radius:8px}
+  .portfolio-grid{grid-template-columns:1fr}
+  .portfolio-item.large{grid-column:auto}
+  .portfolio-item.large .p-visual{height:230px}
+  .pricing-grid{grid-template-columns:1fr;gap:1.25rem}
+  .bot-section{grid-template-columns:1fr;gap:2.5rem}
+  .process-steps{grid-template-columns:1fr 1fr;gap:2rem}
+  .process-steps::before{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .form-row{grid-template-columns:1fr}
+  footer{padding:2rem 1.25rem}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:1.25rem}
+  .footer-links{gap:1.25rem}
+}
+@media(max-width:480px){
+  h1{font-size:2.4rem}
+  h2{font-size:1.7rem}
+  .hero-actions{flex-direction:column;width:100%}
+  .btn-primary,.btn-ghost{justify-content:center;width:100%;padding:.9rem}
+  .process-steps{grid-template-columns:1fr}
+  .float-cta{display:flex!important}
+  .pricing-grid{gap:1.5rem}
+}
 </style>
 </head>
 <body>
@@ -619,366 +293,469 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<nav>
-  <div class="logo">Aura<span>Pixel</span></div>
+<!-- Float CTA mobile -->
+<a href="https://t.me/Oky_qwerty" class="float-cta" target="_blank">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.01 9.47c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.81l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.13.496.776z"/></svg>
+  Zakaz berish
+</a>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMob()">Xizmatlar</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#pricing" onclick="closeMob()">Narxlar</a>
+  <a href="#bot" onclick="closeMob()">Web Bot</a>
+  <a href="#contact" onclick="closeMob()" class="m-cta">Zakaz berish</a>
+</div>
+
+<nav id="navbar">
+  <a href="#" class="logo"><div class="logo-dot"></div>Aura<span>Pixel</span></a>
   <ul>
     <li><a href="#services">Xizmatlar</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#pricing">Narxlar</a></li>
     <li><a href="#bot">Web Bot</a></li>
-    <li><a href="#process">Jarayon</a></li>
-    <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
+    <li><a href="#contact" class="nav-cta">Zakaz berish</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<!-- HERO -->
 <section class="hero">
+  <div class="hero-orb"></div>
   <div class="hero-tag">Samarqand · O'zbekiston · Digital Agency</div>
   <h1>Raqamli<br>tajribalar<br><em>yaratamiz</em></h1>
-  <p class="hero-sub">Korporativ websitelar, web taklifnomalar, landing pagelar va aqlli web botlar — biznes uchun zamonaviy raqamli yechimlar.</p>
+  <p class="hero-sub">Korporativ websitelar, web taklifnomalar, landing pagelar va aqlli web botlar — biznesingiz uchun zamonaviy raqamli yechimlar.</p>
   <div class="hero-actions">
-    <a href="#portfolio" class="btn-primary">Ishlarimizni ko'ring →</a>
-    <a href="#contact" class="btn-ghost">Loyiha muhokamasi</a>
-  </div>
-  <div class="hero-scroll">
-    <div class="hero-scroll-line"></div>
-    Pastga aylantiring
+    <a href="#contact" class="btn-primary">
+      Zakaz berish
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#portfolio" class="btn-ghost">Ishlarimizni ko'ring</a>
   </div>
   <div class="hero-stats">
-    <div>
-      <div class="stat-num">50+</div>
-      <div class="stat-label">Loyiha</div>
-    </div>
-    <div>
-      <div class="stat-num">3+</div>
-      <div class="stat-label">Yil tajriba</div>
-    </div>
-    <div>
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Sifat kafolat</div>
-    </div>
+    <div><div class="stat-num">80+</div><div class="stat-label">Loyiha</div></div>
+    <div><div class="stat-num">3+</div><div class="stat-label">Yil tajriba</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Sifat</div></div>
   </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>Pastga aylantiring</div>
 </section>
 
+<!-- MARQUEE -->
 <div class="marquee-wrap">
-  <div class="marquee-track" id="marquee">
+  <div class="marquee-track">
     <div class="marquee-item"><div class="marquee-dot"></div>Korporativ Website</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Web Taklifnoma</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Landing Page</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Web Bot</div>
     <div class="marquee-item"><div class="marquee-dot"></div>UI/UX Dizayn</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Responsive Design</div>
     <div class="marquee-item"><div class="marquee-dot"></div>SEO Optimizatsiya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>AI Integratsiya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Responsive Design</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Korporativ Website</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Web Taklifnoma</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Landing Page</div>
     <div class="marquee-item"><div class="marquee-dot"></div>Web Bot</div>
     <div class="marquee-item"><div class="marquee-dot"></div>UI/UX Dizayn</div>
-    <div class="marquee-item"><div class="marquee-dot"></div>Responsive Design</div>
     <div class="marquee-item"><div class="marquee-dot"></div>SEO Optimizatsiya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>AI Integratsiya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Responsive Design</div>
   </div>
 </div>
 
+<!-- SERVICES -->
 <section class="services" id="services">
   <div class="section-label">Xizmatlar</div>
   <h2>Nima qilamiz</h2>
   <p class="section-desc">Har bir loyiha uchun individual yondashuv — dizayndan tortib dasturlashgacha to'liq sikl.</p>
-
   <div class="services-grid reveal">
     <div class="service-card">
       <div class="service-num">01</div>
-      <div class="service-icon">🏢</div>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
       <h3>Korporativ Website</h3>
       <p>Kompaniyangizning raqamli yuzini yaratamiz. Professional dizayn, tez ishlash va qulay boshqaruv tizimi.</p>
+      <div class="svc-price"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>$300 dan boshlab</div>
     </div>
     <div class="service-card">
       <div class="service-num">02</div>
-      <div class="service-icon">💌</div>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
       <h3>Web Taklifnomalar</h3>
       <p>To'y, tug'ilgan kun, korporativ tadbirlar uchun interaktiv va esda qoladigan onlayn taklifnomalar.</p>
+      <div class="svc-price"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>$80 dan boshlab</div>
     </div>
     <div class="service-card">
       <div class="service-num">03</div>
-      <div class="service-icon">🚀</div>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
       <h3>Landing Page</h3>
-      <p>Konversiyani oshiruvchi bir sahifalik saytlar. Mahsulot, xizmat yoki kampaniya uchun maqsadli sahifalar.</p>
+      <p>Konversiyani oshiruvchi bir sahifalik saytlar. Mahsulot yoki xizmat uchun maqsadli marketing sahifalari.</p>
+      <div class="svc-price"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>$150 dan boshlab</div>
     </div>
     <div class="service-card">
       <div class="service-num">04</div>
-      <div class="service-icon">🤖</div>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="13.5" r="1.5"/><circle cx="15.5" cy="13.5" r="1.5"/><path d="M9 9h6M12 3v3"/></svg></div>
       <h3>Web Bot</h3>
-      <p>Saytingizga AI-powered chatbot integratsiyasi. 24/7 mijozlarga xizmat ko'rsatish va avtomatik javoblar.</p>
+      <p>Saytingizga AI-powered chatbot integratsiyasi. 24/7 mijozlarga xizmat va avtomatik javoblar.</p>
+      <div class="svc-price"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>$120 dan boshlab</div>
     </div>
     <div class="service-card">
       <div class="service-num">05</div>
-      <div class="service-icon">🎨</div>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
       <h3>UI/UX Dizayn</h3>
       <p>Foydalanuvchi tajribasiga asoslangan interfeys dizayni. Figma prototip, branding va vizual identifikatsiya.</p>
+      <div class="svc-price"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>$100 dan boshlab</div>
     </div>
     <div class="service-card">
       <div class="service-num">06</div>
-      <div class="service-icon">⚡</div>
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
       <h3>Texnik Qo'llab-quvvatlash</h3>
-      <p>Mavjud saytlaringizni optimizatsiya qilish, tezlashtirishva xavfsizligini ta'minlash.</p>
+      <p>Mavjud saytlarni optimizatsiya, tezlashtirish va xavfsizligini ta'minlash. Doimiy monitoring va kuzatuv.</p>
+      <div class="svc-price"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Oylik $50 dan</div>
     </div>
   </div>
 </section>
 
+<!-- PORTFOLIO -->
 <section class="portfolio" id="portfolio">
   <div class="section-label">Portfolio</div>
   <h2>So'nggi ishlarimiz</h2>
-  <p class="section-desc">Har xil sohalar uchun yaratilgan loyihalarimiz.</p>
-
+  <p class="section-desc">Har xil sohalar uchun yaratilgan loyihalarimizdan namunalar.</p>
   <div class="portfolio-grid reveal">
     <div class="portfolio-item large">
-      <div class="portfolio-visual pv-1">
-        <div class="pv-mockup" style="transform: perspective(800px) rotateX(4deg);">
-          <div class="pv-bar">
-            <div class="pv-dot" style="background:#ff5f57"></div>
-            <div class="pv-dot" style="background:#febc2e"></div>
-            <div class="pv-dot" style="background:#28c840"></div>
-          </div>
-          <div class="pv-line accent"></div>
-          <div class="pv-line med"></div>
-          <div class="pv-grid2">
-            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
-            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
-            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
-            <div class="pv-card"><div class="pv-line"></div><div class="pv-line short"></div></div>
-          </div>
-          <div class="pv-line" style="margin-top:10px"></div>
-          <div class="pv-line short"></div>
+      <div class="p-visual pv1">
+        <div class="mock" style="transform:perspective(900px) rotateX(4deg)">
+          <div class="mbar"><div class="mdot" style="background:#ff5f57"></div><div class="mdot" style="background:#febc2e"></div><div class="mdot" style="background:#28c840"></div></div>
+          <div class="mline a"></div><div class="mline m"></div>
+          <div class="mgrid"><div class="mcard"><div class="mline"></div><div class="mline s"></div></div><div class="mcard"><div class="mline"></div><div class="mline s"></div></div><div class="mcard"><div class="mline"></div><div class="mline s"></div></div><div class="mcard"><div class="mline"></div><div class="mline s"></div></div></div>
+          <div class="mline" style="margin-top:10px"></div><div class="mline s"></div>
         </div>
       </div>
-      <div class="portfolio-info">
-        <div>
-          <h3>Nexus Finance — Korporativ Platform</h3>
-          <p>Moliyaviy kompaniya uchun to'liq qayta dizayn</p>
-        </div>
-        <div class="portfolio-tag">Korporativ</div>
-      </div>
+      <div class="p-info"><div><h3>Nexus Finance — Korporativ Platform</h3><p>Moliyaviy kompaniya uchun to'liq qayta dizayn</p></div><div class="p-tag">Korporativ</div></div>
     </div>
-
     <div class="portfolio-item">
-      <div class="portfolio-visual pv-2" style="height:240px">
-        <div class="pv-mockup" style="width:90%; background: rgba(120,80,255,0.08); border-color: rgba(120,80,255,0.2);">
-          <div style="text-align:center; padding: 1rem 0;">
-            <div style="width:50px;height:50px;background:rgba(120,80,255,0.2);border-radius:50%;margin:0 auto 0.8rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">💍</div>
-            <div class="pv-line" style="width:50%;margin:0 auto 4px;background:rgba(255,255,255,0.12)"></div>
-            <div class="pv-line short" style="width:30%;margin:0 auto;background:rgba(255,255,255,0.07)"></div>
-          </div>
-          <div style="display:flex;gap:6px;margin-top:8px">
-            <div style="flex:1;height:28px;background:rgba(120,80,255,0.25);border-radius:4px"></div>
-            <div style="flex:1;height:28px;background:rgba(255,255,255,0.05);border-radius:4px;border:1px solid rgba(255,255,255,0.08)"></div>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-info">
-        <div>
-          <h3>Dilnoza & Jasur — To'y taklifnoma</h3>
-          <p>Interaktiv web taklifnoma</p>
-        </div>
-        <div class="portfolio-tag">Taklifnoma</div>
-      </div>
-    </div>
-
-    <div class="portfolio-item">
-      <div class="portfolio-visual pv-3" style="height:240px">
-        <div class="pv-mockup" style="width:90%">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-            <div style="width:28px;height:28px;background:rgba(79,142,247,0.2);border-radius:4px"></div>
-            <div>
-              <div class="pv-line" style="width:80px;margin-bottom:2px"></div>
-              <div class="pv-line short" style="width:50px"></div>
+      <div class="p-visual pv2">
+        <div class="mock" style="width:88%;background:rgba(120,80,255,0.08);border-color:rgba(120,80,255,0.2)">
+          <div style="text-align:center;padding:.7rem 0">
+            <div style="width:42px;height:42px;background:rgba(120,80,255,0.2);border-radius:50%;margin:0 auto .7rem;display:flex;align-items:center;justify-content:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(160,120,255,0.9)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
             </div>
+            <div class="mline" style="width:50%;margin:0 auto 4px;background:rgba(255,255,255,0.12)"></div>
+            <div class="mline s" style="width:30%;margin:0 auto;background:rgba(255,255,255,0.07)"></div>
           </div>
-          <div class="pv-line accent" style="width:100%"></div>
-          <div class="pv-line med"></div>
-          <div class="pv-line short"></div>
-          <div style="margin-top:10px;padding:8px;background:rgba(79,142,247,0.1);border-radius:4px;border-left:2px solid rgba(79,142,247,0.4)">
-            <div class="pv-line" style="width:70%;background:rgba(79,142,247,0.2)"></div>
-            <div class="pv-line short" style="background:rgba(79,142,247,0.15)"></div>
-          </div>
+          <div style="display:flex;gap:6px;margin-top:8px"><div style="flex:1;height:28px;background:rgba(120,80,255,0.3);border-radius:4px"></div><div style="flex:1;height:28px;background:rgba(255,255,255,0.05);border-radius:4px;border:1px solid rgba(255,255,255,0.08)"></div></div>
         </div>
       </div>
-      <div class="portfolio-info">
-        <div>
-          <h3>TechStart — SaaS Landing Page</h3>
-          <p>Yuqori konversiyali marketing sahifasi</p>
+      <div class="p-info"><div><h3>Dilnoza & Jasur — To'y taklifnoma</h3><p>Interaktiv web taklifnoma</p></div><div class="p-tag">Taklifnoma</div></div>
+    </div>
+    <div class="portfolio-item">
+      <div class="p-visual pv3">
+        <div class="mock" style="width:88%">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            <div style="width:30px;height:30px;background:rgba(79,142,247,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(79,142,247,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div><div class="mline" style="width:70px;margin-bottom:3px"></div><div class="mline s" style="width:45px"></div></div>
+          </div>
+          <div class="mline a" style="width:100%"></div><div class="mline m"></div><div class="mline s"></div>
+          <div style="margin-top:10px;padding:8px;background:rgba(79,142,247,0.1);border-radius:4px;border-left:2px solid rgba(79,142,247,0.4)"><div class="mline" style="width:70%;background:rgba(79,142,247,0.2)"></div><div class="mline s" style="background:rgba(79,142,247,0.15)"></div></div>
         </div>
-        <div class="portfolio-tag">Landing</div>
       </div>
+      <div class="p-info"><div><h3>TechStart — SaaS Landing Page</h3><p>Yuqori konversiyali marketing sahifasi</p></div><div class="p-tag">Landing</div></div>
     </div>
   </div>
 </section>
 
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Narxlar</div>
+  <h2>Aniq narxlar</h2>
+  <p class="section-desc">Yashirin to'lovlar yo'q. Har bir loyiha uchun individual narx.</p>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="pname">Landing Page</div>
+      <div class="pamount">$150 <span>dan</span></div>
+      <div class="pdesc">Bir sahifalik marketing yoki mahsulot sayt</div>
+      <ul class="pfeat">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Responsive dizayn</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>5+ bo'lim</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Aloqa formasi</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>3–5 kun tayyor</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>SEO optimizatsiya</li>
+      </ul>
+      <a href="#contact" class="btn-outline">Buyurtma berish</a>
+    </div>
+    <div class="price-card featured">
+      <div class="feat-badge">🔥 Ommabop</div>
+      <div class="price-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="pname">Korporativ Sayt</div>
+      <div class="pamount">$300 <span>dan</span></div>
+      <div class="pdesc">Ko'p sahifalik professional korporativ sayt</div>
+      <ul class="pfeat">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>10+ sahifa</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Admin panel</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Ko'p tilli qo'llab-quvvatlash</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>7–14 kun tayyor</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>1 oy texnik support</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Domen + Hosting yordam</li>
+      </ul>
+      <a href="#contact" class="btn-outline">Buyurtma berish</a>
+    </div>
+    <div class="price-card">
+      <div class="price-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div class="pname">Web Taklifnoma</div>
+      <div class="pamount">$80 <span>dan</span></div>
+      <div class="pdesc">To'y va tadbirlar uchun interaktiv taklifnoma</div>
+      <ul class="pfeat">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Chiroyli animatsiyalar</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Musiqa + Countdown</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Xarita integratsiya</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>1–2 kun tayyor</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Foto galereya</li>
+      </ul>
+      <a href="#contact" class="btn-outline">Buyurtma berish</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOT -->
 <section class="bot-section" id="bot">
   <div>
     <div class="section-label">Web Bot</div>
     <h2>AI chatbot — saytingizda</h2>
-    <p style="color:var(--text-muted);font-weight:300;margin-bottom:2rem;line-height:1.7">
-      Mijozlar savoliga 24/7 javob beruvchi aqlli bot. Telegram, WhatsApp yoki to'g'ridan-to'g'ri saytingizga integratsiya qilamiz.
-    </p>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:0.85rem">
-      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
-        <span style="color:var(--accent);font-size:1rem">✓</span> ChatGPT / Claude AI integratsiyasi
-      </li>
-      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
-        <span style="color:var(--accent);font-size:1rem">✓</span> O'zbek, Rus, Ingliz tillari
-      </li>
-      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
-        <span style="color:var(--accent);font-size:1rem">✓</span> CRM va baza bilan integratsiya
-      </li>
-      <li style="display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--text-muted)">
-        <span style="color:var(--accent);font-size:1rem">✓</span> Mavjud saytga oson qo'shish
-      </li>
+    <p style="color:var(--text-muted);font-weight:300;line-height:1.75">Mijozlar savoliga 24/7 javob beruvchi aqlli bot. Telegram yoki to'g'ridan-to'g'ri saytingizga integratsiya qilamiz.</p>
+    <ul class="bot-feats">
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>ChatGPT / Claude AI integratsiyasi</li>
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>O'zbek, Rus, Ingliz tillari</li>
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>CRM va baza bilan integratsiya</li>
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Mavjud saytga oson qo'shish</li>
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Telegram bot ham yaratamiz</li>
     </ul>
-    <a href="#contact" class="btn-primary" style="margin-top:2rem;display:inline-flex">Bot buyurtma qilish →</a>
+    <a href="#contact" class="btn-primary">
+      Bot buyurtma qilish
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
   </div>
   <div class="bot-visual reveal">
-    <div class="chat-header">
-      <div class="bot-avatar">🤖</div>
+    <div class="chat-head">
+      <div class="bavatar">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="13.5" r="1.5"/><circle cx="15.5" cy="13.5" r="1.5"/><path d="M9 9h6M12 3v3"/></svg>
+      </div>
       <div>
-        <div class="bot-name">AuraBot</div>
-        <div class="bot-status">Faol</div>
+        <div class="bname">AuraBot</div>
+        <div class="bstatus">Faol · 24/7</div>
       </div>
     </div>
-    <div class="chat-msg" style="animation-delay:0.1s">
-      <div class="msg-bubble">Assalomu alaykum! Qanday yordam bera olaman? 👋</div>
-    </div>
-    <div class="chat-msg user" style="animation-delay:0.3s">
-      <div class="msg-bubble">Narxlaringiz qancha?</div>
-    </div>
-    <div class="chat-msg" style="animation-delay:0.5s">
-      <div class="msg-bubble">Bizning xizmatlarimiz narxi loyiha hajmiga qarab belgilanadi. Landing page $200 dan, korporativ sayt $500 dan boshlanadi. Batafsil hisob-kitob uchun bog'lanaylik! 📋</div>
-    </div>
-    <div class="chat-msg user" style="animation-delay:0.7s">
-      <div class="msg-bubble">Qancha vaqtda tayyorlaysizlar?</div>
-    </div>
-    <div class="chat-msg" style="margin-top:0.5rem">
-      <div class="typing">
-        <span></span><span></span><span></span>
-      </div>
+    <div id="chatBox">
+      <div class="cmsg"><div class="mbubble">Assalomu alaykum! AuraPixelga xush kelibsiz 👋 Qanday yordam bera olaman?</div></div>
+      <div class="cmsg u"><div class="mbubble">Narxlaringiz qancha?</div></div>
+      <div class="cmsg"><div class="mbubble">Landing page $150 dan, korporativ sayt $300 dan, web taklifnoma $80 dan! Telegram: @Oky_qwerty 📋</div></div>
+      <div class="cmsg u"><div class="mbubble">Qancha vaqtda tayyorlaysizlar?</div></div>
+      <div class="cmsg"><div class="typing"><span></span><span></span><span></span></div></div>
     </div>
   </div>
 </section>
 
+<!-- PROCESS -->
 <section class="process" id="process">
   <div class="section-label">Jarayon</div>
   <h2>Qanday ishlaymiz</h2>
   <p class="section-desc">Shaffof va samarali ish jarayoni — siz doim nima bo'layotganini bilasiz.</p>
-
   <div class="process-steps reveal">
-    <div class="process-step">
-      <div class="step-num">01</div>
-      <div class="step-title">Muhokama</div>
-      <p class="step-desc">Loyiha maqsadlari, auditoriya va texnik talablarni aniqlaymiz.</p>
+    <div class="pstep">
+      <div class="stepnum">01</div>
+      <div class="steptitle">Muhokama</div>
+      <p class="stepdesc">Loyiha maqsadlari, auditoriya va texnik talablarni birga aniqlaymiz.</p>
     </div>
-    <div class="process-step">
-      <div class="step-num">02</div>
-      <div class="step-title">Dizayn</div>
-      <p class="step-desc">Figma'da prototip yaratamiz, tasdiqlashingizni kutamiz.</p>
+    <div class="pstep">
+      <div class="stepnum">02</div>
+      <div class="steptitle">Dizayn</div>
+      <p class="stepdesc">Figma'da prototip yaratib sizga ko'rsatamiz, tasdiqlaysiz va o'zgartirasiz.</p>
     </div>
-    <div class="process-step">
-      <div class="step-num">03</div>
-      <div class="step-title">Dasturlash</div>
-      <p class="step-desc">Tez va responsiv kod yozamiz, har bosqichda yangilik berib boramiz.</p>
+    <div class="pstep">
+      <div class="stepnum">03</div>
+      <div class="steptitle">Dasturlash</div>
+      <p class="stepdesc">Tez, responsiv va sifatli kod — har bosqichda yangilik berib boramiz.</p>
     </div>
-    <div class="process-step">
-      <div class="step-num">04</div>
-      <div class="step-title">Topshirish</div>
-      <p class="step-desc">Sinovdan o'tkazib, serverga joylashtirib, domenga ulaymiz.</p>
+    <div class="pstep">
+      <div class="stepnum">04</div>
+      <div class="steptitle">Topshirish</div>
+      <p class="stepdesc">Test o'tkazib, serverga joylashtirib, domenga ulab topshiramiz.</p>
     </div>
   </div>
 </section>
 
-<section class="cta-section" id="contact">
-  <div class="section-label" style="justify-content:center">Bog'lanish</div>
+<!-- CONTACT / ORDER -->
+<section class="contact-section" id="contact">
+  <div class="section-label">Bog'lanish</div>
   <h2>Loyihangizni boshlaylik</h2>
-  <p>Fikringizni baham ko'ring — biz uni reallikka aylantiramiz.</p>
-  
-  <div style="margin-bottom: 20px;">
-    <a href="https://t.me/Oky_qwerty" class="btn-primary" style="display:inline-flex; margin-bottom: 10px;">
-      Telegram orqali yozing →
-    </a>
-  </div>
+  <p class="section-desc">Forma orqali zakaz qoldiring — 1 soat ichida javob beramiz.</p>
+  <div class="contact-grid">
+    <!-- Left cards -->
+    <div class="contact-cards reveal">
+      <a href="https://t.me/Oky_qwerty" class="cc" target="_blank">
+        <div class="cc-ico cci-tg">
+          <svg viewBox="0 0 24 24"><path d="M21.19 3.03L1.44 10.68c-1.32.52-1.31 1.26-.24 1.59l4.9 1.53 11.34-7.15c.54-.33 1.03-.15.63.21L8.4 15.6l-.27 5.07c.39 0 .57-.18.79-.39l1.91-1.85 3.97 2.94c.73.4 1.26.2 1.44-.68l2.61-12.3c.27-1.07-.41-1.55-1.66-1.36z" stroke="var(--tg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><div class="cc-lbl">Telegram</div><div class="cc-val">@Oky_qwerty</div></div>
+      </a>
+      <a href="tel:+998902837042" class="cc">
+        <div class="cc-ico cci-ph">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><div class="cc-lbl">Telefon</div><div class="cc-val">+998 90 283 70 42</div></div>
+      </a>
+      <div class="cc" style="cursor:default">
+        <div class="cc-ico cci-loc">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="var(--accent)" stroke-width="1.5"/></svg>
+        </div>
+        <div><div class="cc-lbl">Manzil</div><div class="cc-val">Samarqand, O'zbekiston</div></div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-title">Ish vaqti</div>
+        <div class="hours-row"><span>Dushanba — Shanba</span><span>9:00 — 22:00</span></div>
+        <div class="hours-row off"><span>Yakshanba</span><span>Dam olish 😴</span></div>
+      </div>
+    </div>
 
-  <p class="cta-contact">
-    Telefon: <a href="tel:+998902837042">+998 90 283 70 42</a><br>
-    Email: <a href="mailto:samandarhamzayev8@gmail.com">samandarhamzayev8@gmail.com</a>
-  </p>
+    <!-- Right: Form -->
+    <div class="order-form reveal">
+      <div id="fWrap">
+        <div class="form-title">Zakaz berish 📝</div>
+        <div class="form-sub">Formani to'ldiring — 1 soat ichida bog'lanamiz ✓</div>
+        <form onsubmit="submitOrder(event)">
+          <div class="form-row">
+            <div class="fg"><label>Ismingiz *</label><input type="text" placeholder="Jasur Karimov" required id="fn"></div>
+            <div class="fg"><label>Telefon / Telegram *</label><input type="text" placeholder="+998 90 000 00 00" required id="fp"></div>
+          </div>
+          <div class="fg"><label>Xizmat turi *</label>
+            <select required id="fs">
+              <option value="" disabled selected>Tanlang...</option>
+              <option>Korporativ Website</option>
+              <option>Landing Page</option>
+              <option>Web Taklifnoma</option>
+              <option>Web Bot / Chatbot</option>
+              <option>UI/UX Dizayn</option>
+              <option>Texnik Qo'llab-quvvatlash</option>
+              <option>Boshqa</option>
+            </select>
+          </div>
+          <div class="fg"><label>Byudjet (taxminan)</label>
+            <select id="fb">
+              <option value="" disabled selected>Tanlang...</option>
+              <option>$50 — $150</option>
+              <option>$150 — $300</option>
+              <option>$300 — $500</option>
+              <option>$500 — $1000</option>
+              <option>$1000+</option>
+              <option>Hali bilmayman</option>
+            </select>
+          </div>
+          <div class="fg"><label>Loyiha haqida</label>
+            <textarea placeholder="Saytingiz maqsadi, qanday bo'lishini xohlaysiz, qo'shimcha talablar..." id="fd"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Zakaz yuborish
+          </button>
+          <p class="form-note">Ma'lumotlaringiz faqat siz bilan bog'lanish uchun ishlatiladi 🔒</p>
+        </form>
+      </div>
+      <div class="form-success" id="fSuccess">
+        <div class="scheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h3>Zakoringiz qabul qilindi!</h3>
+        <p style="margin-bottom:1.5rem">Telegram @Oky_qwerty orqali yoki <strong>+998 90 283 70 42</strong> raqamiga qo'ng'iroq qilib tez orada bog'lanamiz.</p>
+        <a href="https://t.me/Oky_qwerty" target="_blank" class="btn-primary" style="justify-content:center">
+          Telegramda ham yozing →
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Aura<span>Pixel</span></div>
-  <p>© 2025 AuraPixel. Barcha huquqlar himoyalangan.</p>
-  <ul class="footer-links">
-    <li><a href="#services">Xizmatlar</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#contact">Aloqa</a></li>
-  </ul>
+  <div class="footer-inner">
+    <div class="footer-logo"><div class="logo-dot"></div>Aura<span>Pixel</span></div>
+    <p class="footer-copy">© 2025 AuraPixel · Samarqand, O'zbekiston</p>
+    <ul class="footer-links">
+      <li><a href="#services">Xizmatlar</a></li>
+      <li><a href="#pricing">Narxlar</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <div class="fsocials">
+      <a href="https://t.me/Oky_qwerty" target="_blank" title="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M21.19 3.03L1.44 10.68c-1.32.52-1.31 1.26-.24 1.59l4.9 1.53 11.34-7.15c.54-.33 1.03-.15.63.21L8.4 15.6l-.27 5.07c.39 0 .57-.18.79-.39l1.91-1.85 3.97 2.94c.73.4 1.26.2 1.44-.68l2.61-12.3c.27-1.07-.41-1.55-1.66-1.36z"/></svg>
+      </a>
+      <a href="tel:+998902837042" title="Telefon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16z"/></svg>
+      </a>
+    </div>
+  </div>
 </footer>
 
 <script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+// Custom cursor (desktop)
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+if(cur&&window.matchMedia('(pointer:fine)').matches){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-4}px,${my-4}px)`;});
+  (function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(a)})();
+  document.querySelectorAll('a,button,.service-card,.portfolio-item,.price-card,.cc').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('h'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('h'));
   });
+}
 
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
+// Mobile menu
+const ham=document.getElementById('hamburger'),mm=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mm.classList.toggle('open');document.body.style.overflow=mm.classList.contains('open')?'hidden':'';});
+function closeMob(){ham.classList.remove('open');mm.classList.remove('open');document.body.style.overflow='';}
 
-  document.querySelectorAll('a, button, .service-card, .portfolio-item').forEach(el => {
-    el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
-  });
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.background=window.scrollY>60?'rgba(5,10,24,0.97)':'rgba(5,10,24,0.75)';
+});
 
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+// Scroll reveal
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1}).observe&&
+document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1}).observe(el));
 
-  // Nav scroll effect
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
-    nav.style.background = window.scrollY > 60
-      ? 'rgba(5,10,24,0.95)'
-      : 'rgba(5,10,24,0.7)';
-  });
+// Chat animation
+const replies=["Landing page 3–5 kun, korporativ sayt 7–14 kun ⚡","To'y taklifnomasi 1–2 kunda tayyor bo'ladi 🎉","Aniq muddatni Telegram: @Oky_qwerty da aytamiz!"];
+const questions=["Portfolio ko'rsating","Chegirma bormi?","Qachon boshlay olamiz?"];
+let mi=0;
+setInterval(()=>{
+  const box=document.getElementById('chatBox');if(!box)return;
+  const typing=box.querySelector('.typing');if(!typing)return;
+  setTimeout(()=>{
+    const d=document.createElement('div');d.className='cmsg';
+    d.innerHTML=`<div class="mbubble">${replies[mi%replies.length]}</div>`;
+    box.insertBefore(d,typing);mi++;
+    if(box.children.length>9)box.children[0].remove();
+    setTimeout(()=>{
+      const u=document.createElement('div');u.className='cmsg u';
+      u.innerHTML=`<div class="mbubble">${questions[mi%questions.length]}</div>`;
+      box.insertBefore(u,typing);
+    },2200);
+  },900);
+},5000);
 
-  // Typing animation loop
-  let msgs = [
-    "3-7 ish kuni ichida tayyorlaymiz.",
-    "Katta loyihalar uchun 2-4 hafta.",
-    "Aniqroq muddatni muhokamada aytamiz!"
-  ];
-  let mi = 0;
-  setInterval(() => {
-    const typing = document.querySelector('.typing');
-    if (!typing) return;
-    setTimeout(() => {
-      const chat = typing.parentElement;
-      const newMsg = document.createElement('div');
-      newMsg.className = 'chat-msg';
-      newMsg.style.animationDelay = '0s';
-      newMsg.innerHTML = `<div class="msg-bubble">${msgs[mi % msgs.length]}</div>`;
-      chat.insertBefore(newMsg, typing);
-      mi++;
-      if (chat.children.length > 8) chat.children[0].remove();
-    }, 1200);
-  }, 5000);
+// Form submit — open Telegram with prefilled message
+function submitOrder(e){
+  e.preventDefault();
+  const n=document.getElementById('fn').value;
+  const p=document.getElementById('fp').value;
+  const s=document.getElementById('fs').value;
+  const b=document.getElementById('fb').value||'Ko\'rsatilmagan';
+  const d=document.getElementById('fd').value||'—';
+  const msg=encodeURIComponent(`🆕 YANGI ZAKAZ — AuraPixel\n\n👤 Ism: ${n}\n📱 Aloqa: ${p}\n🛠 Xizmat: ${s}\n💰 Byudjet: ${b}\n📝 Izoh: ${d}`);
+  window.open(`https://t.me/Oky_qwerty?text=${msg}`,'_blank');
+  document.getElementById('fWrap').style.display='none';
+  document.getElementById('fSuccess').style.display='block';
+}
 </script>
 </body>
 </html>
